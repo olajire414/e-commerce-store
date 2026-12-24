@@ -112,3 +112,18 @@ The checkout process is simulated for demonstration purposes. This application d
 ## Author
 
 Developed as a React e-commerce learning project.
+
+
+## Screenshots
+
+### Homepage
+![NOVARA.CO Homepage](screenshots/homepage.png)
+
+### Product Details
+![Product Details](screenshots/product-details.png)
+
+### Shopping Cart
+![Shopping Cart](screenshots/cart.png)
+
+### Checkout Success
+![Checkout Success](screenshots/checkout-success.png)

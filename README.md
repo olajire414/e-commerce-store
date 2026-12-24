@@ -39,7 +39,7 @@ The project was developed to practise modern React development, state management
 ### 1. Clone the repository
 
 ```bash
-git clone [YOUR_GITHUB_REPOSITORY_URL]
+git clone [https://github.com/olajire414/e-commerce-store/commit/6dda35ad1d997e217c3c953c5d677b254569ea58#diff-b335630551682c19a781afebcf4d07bf978fb1f8ac04c6bf87428ed5106870f5]
 ```
 
 ### 2. Enter the project directory

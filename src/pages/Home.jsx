@@ -13,20 +13,20 @@ function Home() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
 
-  // Fetch all products
+
   const {
     data: allProductsData,
     isLoading: allProductsLoading,
     error: allProductsError,
   } = useGetProductsQuery();
 
-  // Fetch categories
+
   const {
     data: categories,
     isLoading: categoriesLoading,
   } = useGetCategoriesQuery();
 
-  // Fetch products by category
+  
   const {
     data: categoryProductsData,
     isLoading: categoryProductsLoading,
@@ -34,17 +34,17 @@ function Home() {
     skip: !selectedCategory,
   });
 
-  // Choose products to display
+  
   const products = selectedCategory
     ? categoryProductsData?.products || []
     : allProductsData?.products || [];
 
-  // Search products by title
+  
   const filteredProducts = products.filter((product) =>
     product.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  // Loading state
+
   if (
     allProductsLoading ||
     categoriesLoading ||
@@ -53,7 +53,7 @@ function Home() {
     return <p className="p-6">Loading products...</p>;
   }
 
-  // Error state
+
   if (allProductsError) {
     return <p className="p-6">Unable to load products.</p>;
   }
@@ -61,12 +61,12 @@ function Home() {
   return (
     <div className="p-6">
 
-      {/* HERO SECTION */}
+
       <section className="bg-gray-100 rounded-2xl p-8 md:p-12 mb-12">
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
 
-          {/* LEFT SIDE */}
+         
           <div>
 
             <h1 className="text-4xl md:text-6xl font-extrabold leading-tight">
@@ -89,7 +89,7 @@ function Home() {
               Shop Now
             </button>
 
-            {/* STORE STATISTICS */}
+            
             <div className="grid grid-cols-3 gap-4 mt-10">
 
               <div>
@@ -111,7 +111,7 @@ function Home() {
 
           </div>
 
-          {/* RIGHT SIDE: PRODUCT IMAGE */}
+   
           <div className="flex justify-center items-center">
 
             {allProductsData?.products?.[0] && (
@@ -128,7 +128,6 @@ function Home() {
 
       </section>
 
-      {/* BRAND STRIP */}
       <section className="bg-black text-white rounded-xl py-8 px-6 mb-12">
 
         <div className="flex flex-wrap justify-center items-center gap-10 md:gap-16">
@@ -157,13 +156,12 @@ function Home() {
 
       </section>
 
-      {/* PRODUCTS SECTION */}
+   
       <section id="products">
 
-        {/* SECTION DIVIDER */}
         <div className="border-t border-gray-200 mb-10"></div>
 
-        {/* SECTION HEADING */}
+    
         <div className="flex items-center justify-between mb-8">
 
           <h2 className="text-3xl md:text-4xl font-extrabold">
@@ -176,7 +174,6 @@ function Home() {
 
         </div>
 
-        {/* SEARCH INPUT */}
         <input
           type="text"
           placeholder="Search products..."
@@ -185,7 +182,7 @@ function Home() {
           className="border rounded-lg p-3 w-full mb-6"
         />
 
-        {/* CATEGORY BUTTONS */}
+  
         <div className="flex flex-wrap gap-3 mb-6">
 
           <button
@@ -215,7 +212,7 @@ function Home() {
 
         </div>
 
-        {/* PRODUCT GRID */}
+      
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
 
           {filteredProducts.length > 0 ? (

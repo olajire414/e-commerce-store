@@ -54,7 +54,7 @@ function Checkout() {
         </h1>
 
         <p className="mt-4 text-gray-600">
-          Thank you for shopping with SHOP.CO.
+          Thank you for shopping with NOVARA.CO.
         </p>
 
         <Link

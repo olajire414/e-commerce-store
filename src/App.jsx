@@ -6,6 +6,8 @@ import Home from './pages/Home';
 import Cart from './pages/Cart';
 import ProductDetails from './pages/ProductDetails';
 import Checkout from './pages/Checkout';
+import novaraLogo from './assets/novara-logo.png';
+
 
 function App() {
   const cartItems = useSelector((state) => state.cart.items);
@@ -23,12 +25,13 @@ function App() {
         <nav className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
 
  
-          <Link
-            to="/"
-            className="text-2xl font-extrabold tracking-tight text-gray-900"
-          >
-            SHOP.CO
-          </Link>
+          <Link to="/" className="inline-flex items-center">
+  <img
+    src={novaraLogo}
+    alt="NOVARA.CO"
+    className="w-28 h-16 object-contain bg-black rounded-lg"
+  />
+</Link>
 
           <div className="flex items-center gap-6">
 

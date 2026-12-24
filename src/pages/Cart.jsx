@@ -131,7 +131,7 @@ function Cart() {
 
           <div className="flex justify-between mb-4">
             <span className="text-gray-600">Delivery</span>
-            <span className="text-green-600">Free</span>
+            <span className="text-green-600">Free o</span>
           </div>
 
           <hr className="my-5" />

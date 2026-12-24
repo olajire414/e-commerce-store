@@ -175,13 +175,30 @@ function Home() {
 
         </div>
 
-        <input
-          type="text"
-          placeholder="Search products..."
-          value={searchTerm}
-          onChange={(event) => setSearchTerm(event.target.value)}
-          className="border rounded-lg p-3 w-full mb-6"
-        />
+       <div className="flex gap-3 mb-6">
+  <input
+    type="text"
+    placeholder="Search for products..."
+    value={searchTerm}
+    onChange={(event) => setSearchTerm(event.target.value)}
+    onKeyDown={(event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+      }
+    }}
+    className="flex-1 border border-gray-300 rounded-full px-5 py-3 outline-none focus:ring-2 focus:ring-black transition-all duration-200"
+  />
+
+  <button
+    type="button"
+    onClick={() => {
+      
+    }}
+    className="bg-black text-white px-8 py-3 rounded-full hover:bg-gray-700 active:scale-95 transition-all duration-200"
+  >
+    Search
+  </button>
+</div>
 
   
         <div className="flex flex-wrap gap-3 mb-6">

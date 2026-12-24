@@ -15,6 +15,11 @@ export const productApi = createApi({
       query: () => 'products',
     }),
 
+    searchProducts: builder.query({
+  query: (searchTerm) =>
+    `products/search?q=${encodeURIComponent(searchTerm)}`,
+}),
+
     
     getProductById: builder.query({
       query: (id) => `products/${id}`,
@@ -40,4 +45,5 @@ export const {
   useGetProductByIdQuery,
   useGetCategoriesQuery,
   useGetProductsByCategoryQuery,
+  useSearchProductsQuery,
 } = productApi;

@@ -1,59 +1,86 @@
 
 import { useDispatch } from 'react-redux';
 import { Link } from 'react-router';
+
 import { addToCart } from '../features/cart/cartSlice';
 
 function ProductCard({ product }) {
-
   const dispatch = useDispatch();
+
 
   const discountedPrice =
     product.price -
     (product.price * product.discountPercentage) / 100;
 
   return (
-    <div className="border rounded-lg p-4 shadow-sm">
+    <div className="group">
+
+   
+      <div className="relative bg-gray-100 rounded-2xl p-4 overflow-hidden">
+
+        <Link to={`/products/${product.id}`}>
+
+          <img
+            src={product.thumbnail}
+            alt={product.title}
+            className="w-full h-56 object-contain transition-transform duration-300 group-hover:scale-105"
+          />
+
+        </Link>
 
 
-      <Link to={`/products/${product.id}`}>
-        <img
-          src={product.thumbnail}
-          alt={product.title}
-          className="w-full h-40 object-contain"
-        />
-
-        <h2 className="font-semibold mt-3">
-          {product.title}
-        </h2>
-      </Link>
-
-    
-      <p className="text-sm text-gray-500 mt-1">
-        ⭐ {product.rating} / 5
-      </p>
-
-
-      <p className="text-sm text-green-600 mt-1">
-        {product.discountPercentage}% OFF
-      </p>
-
-      <div className="flex items-center gap-3 mt-2">
-        <span className="font-bold text-lg">
-          ${discountedPrice.toFixed(2)}
+        <span className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+          -{product.discountPercentage.toFixed(0)}%
         </span>
 
-        <span className="text-gray-500 line-through text-sm">
-          ${product.price}
-        </span>
       </div>
 
+    
+      <div className="mt-4">
 
-      <button
-        onClick={() => dispatch(addToCart(product))}
-        className="bg-black text-white px-4 py-2 rounded mt-3 w-full"
-      >
-        Add to Cart
-      </button>
+        <Link to={`/products/${product.id}`}>
+
+          <h2 className="font-bold text-base line-clamp-2 hover:underline">
+            {product.title}
+          </h2>
+
+        </Link>
+
+
+        <p className="text-sm text-gray-500 mt-2">
+          ⭐ {product.rating} / 5
+        </p>
+
+     
+        <div className="flex items-center gap-3 mt-3">
+
+          <span className="font-extrabold text-lg">
+            ${discountedPrice.toFixed(2)}
+          </span>
+
+          <span className="text-gray-400 line-through text-sm">
+            ${product.price.toFixed(2)}
+          </span>
+
+        </div>
+
+       
+        <button
+          onClick={() =>
+            dispatch(
+              addToCart({
+                ...product,
+                price: discountedPrice,
+                originalPrice: product.price,
+              })
+            )
+          }
+          className="w-full bg-black text-white py-3 rounded-full mt-4 hover:bg-gray-800 transition-colors"
+        >
+          Add to Cart
+        </button>
+
+      </div>
 
     </div>
   );

@@ -41,7 +41,12 @@ decreaseQuantity: (state, action) => {
   if(item && item.quantity > 1){
     item.quantity -= 1;
   }
-}
+},
+
+clearCart: (state) => {
+  state.items = [];
+},
+
 
 
   }
@@ -49,6 +54,6 @@ decreaseQuantity: (state, action) => {
 
 
 
-export const {addToCart, removeFromCart, increaseQuantity, decreaseQuantity} = cartSlice.actions;
+export const {addToCart, removeFromCart, increaseQuantity, clearCart,decreaseQuantity} = cartSlice.actions;
 
 export default cartSlice.reducer;

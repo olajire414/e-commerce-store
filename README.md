@@ -1,16 +1,114 @@
-# React + Vite
+# SHOP.CO — E-commerce Store
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive e-commerce web application built with React, Redux Toolkit, RTK Query, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## About the Project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+SHOP.CO is an e-commerce frontend application that allows users to browse products, view product details, manage a shopping cart, and complete a simulated checkout process.
 
-## React Compiler
+The project was developed to practise modern React development, state management, API integration, and responsive UI design.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Browse products from an external API.
+- Search products by name.
+- Filter products by category.
+- View individual product details.
+- Add products to the shopping cart.
+- Increase and decrease product quantities.
+- Remove products from the cart.
+- View cart subtotal and order summary.
+- Complete a simulated checkout.
+- Display an order success message.
+- Responsive layout for different screen sizes.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Technologies Used
+
+- React
+- JavaScript
+- Redux Toolkit
+- React Redux
+- RTK Query
+- React Router
+- Tailwind CSS
+- Vite
+- DummyJSON API
+
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone [YOUR_GITHUB_REPOSITORY_URL]
+```
+
+### 2. Enter the project directory
+
+```bash
+cd e-commerce-store
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+## Production Build
+
+To generate a production build, run:
+
+```bash
+npm run build
+```
+
+To check code quality, run:
+
+```bash
+npm run lint
+```
+
+## API
+
+Product information is retrieved from [DummyJSON](https://dummyjson.com/).
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   └── store.js
+├── components/
+│   ├── ProductCard.jsx
+│   └── Footer.jsx
+├── features/
+│   └── cart/
+│       └── cartSlice.js
+├── pages/
+│   ├── Home.jsx
+│   ├── Cart.jsx
+│   ├── ProductDetails.jsx
+│   └── Checkout.jsx
+├── services/
+│   └── productApi.js
+├── App.jsx
+├── App.css
+├── index.css
+└── main.jsx
+```
+
+## Important Note
+
+The checkout process is simulated for demonstration purposes. This application does not currently process real payments or create orders in a backend database.
+
+## Author
+
+Developed as a React e-commerce learning project.

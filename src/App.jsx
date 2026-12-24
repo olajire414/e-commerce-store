@@ -5,6 +5,7 @@ import { useSelector } from 'react-redux';
 import Home from './pages/Home';
 import Cart from './pages/Cart';
 import ProductDetails from './pages/ProductDetails';
+import Checkout from './pages/Checkout';
 
 function App() {
   const cartItems = useSelector((state) => state.cart.items);
@@ -16,23 +17,57 @@ function App() {
 
   return (
     <BrowserRouter>
-      <nav className="flex justify-between items-center p-6 bg-black text-white">
 
-        <Link to="/" className="font-bold text-xl">
-          My Store
-        </Link>
+  
+      <header className="bg-white border-b shadow-sm">
+        <nav className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
 
-        <Link to="/cart" className="hover:text-gray-300">
-          Shopping Cart ({cartCount})
-        </Link>
+ 
+          <Link
+            to="/"
+            className="text-2xl font-extrabold tracking-tight text-gray-900"
+          >
+            SHOP.CO
+          </Link>
 
-      </nav>
+          <div className="flex items-center gap-6">
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/products/:id" element={<ProductDetails />} />
-      </Routes>
+            <Link
+              to="/"
+              className="text-gray-700 hover:text-black font-medium"
+            >
+              Home
+            </Link>
+
+            <Link
+              to="/cart"
+              className="flex items-center gap-2 text-gray-700 hover:text-black font-medium"
+            >
+              <span>Cart</span>
+
+              <span className="bg-black text-white text-xs rounded-full w-6 h-6 flex items-center justify-center">
+                {cartCount}
+              </span>
+            </Link>
+
+          </div>
+
+        </nav>
+      </header>
+
+   
+      <main className="max-w-7xl mx-auto">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route
+            path="/products/:id"
+            element={<ProductDetails />}
+          />
+          <Route path="/checkout" element={<Checkout />} />
+        </Routes>
+      </main>
+
     </BrowserRouter>
   );
 }

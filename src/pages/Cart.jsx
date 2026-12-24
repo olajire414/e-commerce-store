@@ -86,7 +86,7 @@ function Cart() {
                     <div className="flex items-center border rounded-full">
                       <button
                         onClick={() => dispatch(decreaseQuantity(item.id))}
-                        className="px-4 py-2 hover:bg-gray-100 rounded-l-full"
+                        className="px-4 py-2 rounded-l-full hover:bg-gray-200 active:scale-90 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
                       >
                         -
                       </button>
@@ -97,7 +97,7 @@ function Cart() {
 
                       <button
                         onClick={() => dispatch(increaseQuantity(item.id))}
-                        className="px-4 py-2 hover:bg-gray-100 rounded-r-full"
+                       className="px-4 py-2 rounded-r-full hover:bg-gray-200 active:scale-90 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
                       >
                         +
                       </button>
@@ -105,8 +105,7 @@ function Cart() {
 
                     <button
                       onClick={() => dispatch(removeFromCart(item.id))}
-                      className="text-red-600 text-sm hover:underline"
-                    >
+                     className="text-red-600 text-sm hover:text-red-800 hover:scale-105 active:scale-95 transition-all duration-200">
                       Remove
                     </button>
                   </div>

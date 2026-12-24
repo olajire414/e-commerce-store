@@ -13,7 +13,7 @@ function ProductCard({ product }) {
     (product.price * product.discountPercentage) / 100;
 
   return (
-    <div className="group">
+    <div className="group transition-all duration-300 hover:-translate-y-2 hover:shadow-xl rounded-2xl p-2"> 
 
    
       <div className="relative bg-gray-100 rounded-2xl p-4 overflow-hidden">
@@ -23,7 +23,7 @@ function ProductCard({ product }) {
           <img
             src={product.thumbnail}
             alt={product.title}
-            className="w-full h-56 object-contain transition-transform duration-300 group-hover:scale-105"
+           className="w-full h-56 object-contain transition-transform duration-500 ease-in-out group-hover:scale-110"
           />
 
         </Link>
@@ -75,7 +75,11 @@ function ProductCard({ product }) {
               })
             )
           }
-          className="w-full bg-black text-white py-3 rounded-full mt-4 hover:bg-gray-800 transition-colors"
+          className="w-full bg-black text-white py-3 rounded-full mt-4
+hover:bg-gray-700 hover:scale-105
+active:scale-95
+transition-all duration-300 ease-in-out
+focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-500"
         >
           Add to Cart
         </button>

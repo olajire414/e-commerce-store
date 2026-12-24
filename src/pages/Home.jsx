@@ -59,7 +59,8 @@ function Home() {
   }
 
   return (
-    <div className="p-6">
+
+  <div className="p-6 animate-fade-in-up">
 
 
       <section className="bg-gray-100 rounded-2xl p-8 md:p-12 mb-12">

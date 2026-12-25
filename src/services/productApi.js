@@ -2,11 +2,13 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 export const productApi = createApi({
+
   reducerPath: 'productApi',
 
   baseQuery: fetchBaseQuery({
     baseUrl: 'https://dummyjson.com/',
   }),
+
 
   endpoints: (builder) => ({
 
@@ -35,6 +37,15 @@ export const productApi = createApi({
       query: (category) => `products/category/${category}`,
     }),
 
+
+    login: builder.mutation({
+  query: (credentials) => ({
+    url: '/auth/login',
+    method: 'POST',
+    body: credentials,
+  }),
+}),
+
   }),
   
 });
@@ -42,8 +53,8 @@ export const productApi = createApi({
 
 export const {
   useGetProductsQuery,
-  useGetProductByIdQuery,
   useGetCategoriesQuery,
   useGetProductsByCategoryQuery,
   useSearchProductsQuery,
+  useLoginMutation,
 } = productApi;

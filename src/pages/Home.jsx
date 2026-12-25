@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import modelImage from '../assets/novara-model.png';
 
 import {
   useGetProductsQuery,
@@ -125,15 +126,13 @@ function Home() {
             </div>
           </div>
 
-          <div className="flex justify-center items-center">
-            {allProductsData?.products?.[0] && (
-              <img
-                src={allProductsData.products[0].thumbnail}
-                alt={allProductsData.products[0].title}
-                className="w-full max-w-md h-80 object-contain"
-              />
-            )}
-          </div>
+         <div className="flex justify-center items-center">
+  <img
+    src={modelImage}
+    alt="NOVARA.CO fashion model"
+    className="w-full max-w-lg h-[450px] object-cover object-top rounded-2xl"
+  />
+</div>
         </div>
       </section>
 

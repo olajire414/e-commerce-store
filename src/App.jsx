@@ -6,7 +6,7 @@ import Home from './pages/Home';
 import Cart from './pages/Cart';
 import ProductDetails from './pages/ProductDetails';
 import Checkout from './pages/Checkout';
-import novaraLogo from './assets/novara-model.png';
+import logo from './assets/novara-logo.png';
 
 
 function App() {
@@ -27,8 +27,8 @@ function App() {
  
           <Link to="/" className="inline-flex items-center">
   <img
-    src={novaraLogo}
-    alt="NOVARA.CO"
+    src={logo}
+    alt="NOVARA.CO Logo"
     className="w-28 h-16 object-contain bg-black rounded-lg"
   />
 </Link>

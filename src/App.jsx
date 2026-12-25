@@ -6,7 +6,7 @@ import Home from './pages/Home';
 import Cart from './pages/Cart';
 import ProductDetails from './pages/ProductDetails';
 import Checkout from './pages/Checkout';
-import novaraLogo from './assets/novara-logo.png';
+import novaraLogo from './assets/novara-model.png';
 
 
 function App() {

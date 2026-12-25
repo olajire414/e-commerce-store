@@ -53,6 +53,7 @@ export const productApi = createApi({
 
 export const {
   useGetProductsQuery,
+  useGetProductByIdQuery,
   useGetCategoriesQuery,
   useGetProductsByCategoryQuery,
   useSearchProductsQuery,
